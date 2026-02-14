@@ -1,0 +1,106 @@
+
+[
+    {
+        "name": "git_revert_commit",
+        "pattern": [
+            ["git"],
+            ["last", "latest", "previous"],
+            ["undo", "revert", "fall back"],
+            ["commit"]
+        ],
+        "response": "If you are asking about how to revert the latest git commit:\ngit reset --soft HEAD~1"
+    },
+    {
+        "name": "google_scholar_filter_published",
+        "pattern": [
+            ["google scholar"],
+            ["filter"],
+            ["published", "unpublished"]
+        ],
+        "response": "If you want to filter out any unpublished articles on Google Scholar, you can add the tags to your search query: \n-site:arxiv.org -site:biorxiv.org -site:ssrn.com -site:researchgate.net"
+    },
+    {
+        "name": "python_install_pytorch",
+        "pattern": [
+            ["python"],
+            ["install", "setup", "get"],
+            ["pytorch", "torch"]
+        ],
+        "response": "To install PyTorch, you can use the following command:\npip install torch"
+    },
+    {
+        "name": "linux_check_disk_usage",
+        "pattern": [
+            ["linux", "unix"],
+            ["check", "view", "see"],
+            ["disk", "storage"],
+            ["usage", "space"]
+        ],
+        "response": "To check disk usage on a Linux system, you can use the command:\ndf -h"
+    },
+    {
+        "name": "pytorch_install_sklearn",
+        "pattern": [
+            ["pytorch", "torch"],
+            ["install", "setup", "get"],
+            ["sklearn", "scikit-learn"]
+        ],
+        "response": "To install scikit-learn, you can use the following command:\npip install scikit-learn"
+    },
+    {
+        "name": "slurm_start_estimate_time",
+        "pattern": [
+            ["slurm"],
+            ["start", "begin", "submit"],
+            ["estimate", "predict"],
+            ["time", "duration"]
+        ],
+        "response": "To estimate the start time of a job in SLURM, you can use the command:\nsqueue --start -j <job_id>"
+    },
+    {
+        "name": "rust_serde_macro",
+        "pattern": [
+            ["rust"],
+            ["serde", "serialization"],
+            ["macro", "derive"]
+        ],
+        "response": "To enable serde macros, you need to add features=\"derive\" to your Cargo.toml under serde dependency.\n Example:\nserde = { version = \"1.0\", features = [\"derive\"] }"
+    },
+    {
+        "name": "python_generate_random_number",
+        "pattern": [
+            ["python"],
+            ["generate", "create", "produce"],
+            ["random", "rand"],
+            ["number"]
+        ],
+        "response": "To generate a random number in Python, you can use the random module. For example:\nimport random\nrandom_number = random.randint(1, 100)"
+    },
+    {
+        "name": "python_sleep",
+        "pattern": [
+            ["python"],
+            ["sleep", "pause", "wait"]
+        ],
+        "response": "To make your Python program sleep for a certain amount of time, you can use the time module. For example:\nimport time\ntime.sleep(5)  # Sleep for 5 seconds"
+    },
+    {
+        "name": "python_read_file",
+        "pattern": [
+            ["python"],
+            ["read", "open", "load"],
+            ["file", "document"]
+        ],
+        "response": "To read a file in Python, you can use the following code:\nwith open('filename.txt', 'r') as file:\n    content = file.read()\n    print(content)"
+    },
+    {
+        "name": "python_read_to_json",
+        "pattern": [
+            ["python"],
+            ["read", "open", "load"],
+            ["file", "document"],
+            ["json"]
+        ],
+        "response": "To read a JSON file in Python, you can use the json module. For example:\nimport json\nwith open('data.json', 'r') as file:\n    data = json.load(file)\n    print(data)"
+    }
+]

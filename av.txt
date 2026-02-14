@@ -1,0 +1,487 @@
+\section{Comparison between current model}
+Please see tables below. 
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Comparison of map, data, demand modeling, network representation, and congestion treatment across representative papers.}
+\label{tab:map_data_demand_network}
+\begin{tabularx}{\textwidth}{
+p{1.2cm}  % Paper
+p{1.8cm}  % Map / Region
+p{1.5cm}  % Data source
+p{2cm}  % Data usage
+p{2cm}  % Demand modeling
+p{1.2cm}  % Network level
+p{1.8cm}  % Network construction / platform
+p{2cm}  % Demand-to-network mapping
+p{1.8cm}  % Congestion
+}
+\toprule
+\textbf{Paper} &
+\textbf{Map / Region} &
+\textbf{Data source} &
+\textbf{Data usage} &
+\textbf{Demand modeling} &
+\textbf{Network level} &
+\textbf{Network construction / platform} &
+\textbf{Demand-to-network mapping} &
+\textbf{Congestion modeled} \\
+\midrule
+
+Chen24 \newline Competitive pricing
+& Hangzhou; 56 hexagonal regions (edge length 0.46 km), approx.\ $5.7 \times 5.8$ km$^2$
+& Ride-sourcing orders on 2017/03/06
+& Used as potential demand distribution; sampled in simulation
+& Passenger logit choice among HV / SAV / PT
+& Macroscopic hexagonal regions + microscopic road network
+& OSM road network; mesoscopic simulator adapted from \citep{yao2020hybrid}
+& Demand aggregated at hexagon level and injected into simulator
+& Not explicitly specified (mesoscopic simulation assumed) \\
+
+\midrule
+Yao20 \newline Hybrid operations
+& Hangzhou
+& Full-sample ride-sourcing orders (Dec 2018, incl.\ OD geolocations)
+& Used as trip request input to simulation
+& Demand replay / exogenous demand
+& Road network (node/edge)
+& OSM road network + OSRM routing
+& Trip locations used as OD; shortest paths queried on road network
+& No explicit endogenous congestion (static shortest-path routing) \\
+
+\midrule
+Andreasen25 \newline Learning-based control
+& New York benchmark scenario (from \citep{gammelli2022graph})
+& Scenario-level demand generated internally
+& Generate OD requests for training and testing
+& Poisson demand; VOR-based cancellation and operator choice
+& Station graph
+& Stationized network reused from \citep{gammelli2022graph}
+& OD requests generated at station level
+& Travel time treated as exogenous (scenario assumption) \\
+
+\midrule
+Gammelli22 \newline Graph Meta-RL
+& Road network clustered into stations
+& Taxi trip record data
+& Estimate arrival rates and construct simulation environment
+& Station-to-station Poisson arrival rates (15-min intervals)
+& Station graph
+& Junction clustering $\rightarrow$ stations; bounded intra-station travel time
+& Trip OD mapped to nearest stations and aggregated
+& Explicitly assumed independent / given travel times \\
+
+\midrule
+Xie23 \newline Two-sided
+& NYC Manhattan; hexagonal grid
+& NYC Yellow Taxi data (April 2014, $\sim$10M weekday trips)
+& Sample trip requests and travel-time statistics
+& Stochastic sampling from data (e.g., $1/28$)
+& Hex grid (zones)
+& Hex grid discretization; OD mapped to grid indices
+& Lat/lon mapped to grid index; OD represented at grid level
+& No endogenous congestion; travel time from empirical durations \\
+
+\midrule
+SAMoD
+& Manhattan; 70 zones
+& NYC taxi trips; 50 consecutive Tuesdays (2015--2016)
+& Demand replay
+& Replay / exogenous demand
+& Zones
+& Zone-based simulation
+& Trip OD mapped to zones
+& No congestion; grid-based travel time with fixed speed \\
+
+\midrule
+ABM 
+& Zuidvleugel region (incl.\ The Hague)
+& National travel survey (LMS) OD matrices
+& Generate individual travel demand
+& Traveler choice via MNL
+& TAZ centroids / mesoscopic road network
+& AnyLogic ABM; speed--density traffic model
+& OD generated at zone/centroid level
+& Yes (speed--density $\rightarrow$ travel time varies) \\
+
+\midrule
+Competition \& Cooperation
+& Manhattan road network
+& Manhattan taxi data (2018/11/11--2018/11/18)
+& Generate trip requests
+& Exogenous demand; ridepooling penetration (e.g., 10\%)
+& Road network (node/edge)
+& OSM / OSMnx
+& OD snapped to nearest intersection nodes
+& Yes (travel time scaled every 15 min using data) \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Continue - Comparison of map, data, demand modeling, network representation, and congestion treatment across representative papers.}
+\label{tab:map_data_demand_network}
+\begin{tabularx}{\textwidth}{
+p{1.2cm}  % Paper
+p{1.8cm}  % Map / Region
+p{1.5cm}  % Data source
+p{2cm}  % Data usage
+p{2cm}  % Demand modeling
+p{1.2cm}  % Network level
+p{1.8cm}  % Network construction / platform
+p{2cm}  % Demand-to-network mapping
+p{1.8cm}  % Congestion
+}
+\toprule
+\textbf{Paper} &
+\textbf{Map / Region} &
+\textbf{Data source} &
+\textbf{Data usage} &
+\textbf{Demand modeling} &
+\textbf{Network level} &
+\textbf{Network construction / platform} &
+\textbf{Demand-to-network mapping} &
+\textbf{Congestion modeled} \\
+\midrule
+
+
+Lai \& Li24 \newline Spatiotemporal pricing
+& Manhattan; 6 zones
+& NYC TLC dataset
+& Construct baseline OD demand
+& Elastic demand: exponential decay w.r.t.\ price and pickup waiting time
+& Zonal graph
+& 6-zone network (flow prediction model + microscopic plant)
+& OD demand formed by random sampling within zones
+& No congestion ($\tau_{ij}$ exogenous, independent of flow) \\
+
+\midrule
+Zha18 \newline Geometric matching
+& City partitioned into 66 zones
+& Didi dataset (2016/01/01--01/21; 8.54M requests)
+& Estimate demand and waiting-time functions
+& Elastic demand decreasing in average fare and waiting time
+& Network-free (continuous space)
+& Geometric matching (Poisson point process + radius matching)
+& Zone-level parameters + continuous spatial matching
+& No (assumes no congestion; constant trip duration) \\
+
+\midrule
+Li21 \newline Spatial pricing (congestion charge)
+& San Francisco (numerical study)
+& ``Realistic synthetic ride-sourcing dataset''
+& Parameterize demand, supply, and network
+& Passenger logit mode choice; generalized cost includes $w$, $t$, fare
+& Zones + road network graph
+& Zones as nodes; roads as edges
+& Trip OD defined at zone level
+& Yes ($t_{ij}$ endogenous, flow-dependent) \\
+
+
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+% =========================
+% Required packages
+% =========================
+% \usepackage{booktabs}
+% \usepackage{array}
+% \usepackage{tabularx}
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{4pt}
+% \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Comparison of traffic modeling: routing, travel time specification, and customer choice/cancellation.}
+\label{tab:traffic_routing_choice}
+\begin{tabularx}{\textwidth}{
+p{3.2cm}   % Paper
+Y          % Routing design
+Y          % Travel time specification
+Y          % Customer choice / cancellation
+}
+\toprule
+\textbf{Paper} &
+\textbf{Routing design} &
+\textbf{Travel time specification} &
+\textbf{Customer choice / cancellation} \\
+\midrule
+
+Chen24 Competitive pricing
+&
+Multi-level Dijkstra on road network
+&
+Endogenous congestion function not explicitly specified; vehicle movement mainly driven by simulator dynamics
+&
+Logit choice among HV / SAV / public transport \\
+
+\midrule
+Yao20 Hybrid operations
+&
+OSRM routing (multi-level Dijkstra)
+&
+Simulation driven by shortest-path routing results; no endogenous congestion modeling
+&
+No explicit discrete choice model; demand is exogenously given as order input \\
+
+\midrule
+Andreasen25 Learning-based control
+&
+Station-level OD routing; driving rules inherited from the Gammelli benchmark (shortest-path assumption)
+&
+Travel time treated as exogenous environment input (same assumption as the benchmark)
+&
+Operator choice proportional to value-of-a-ride (VOR); cancellation probability determined by VOR \\
+
+\midrule
+Gammelli22 Graph Meta-RL
+&
+Autonomous vehicles follow shortest paths on the station graph
+&
+Travel times assumed \emph{given} and independent of traffic flow
+&
+No explicit customer choice (demand and prices are exogenous inputs) \\
+
+\midrule
+Xie23 Two-sided
+&
+Grid-based movement and dispatch; search over same cell and neighboring cells
+&
+Travel time sampled from empirical trip duration; no endogenous congestion (time-of-day used only for demand variation)
+&
+Passengers have no preference between AV and CV; no explicit logit choice model \\
+
+\midrule
+SAMoD
+&
+Zone-based dispatch; no explicit route search
+&
+Grid-like travel time approximation with fixed average speed; no congestion
+&
+No explicit customer choice model (requests are replayed) \\
+
+\midrule
+ABM (The Hague)
+&
+Road-network shortest path (Dijkstra)
+&
+Speed--density traffic model yields endogenous congestion-dependent travel time
+&
+Traveler choice modeled via MNL (waiting time, in-vehicle time, fare, etc.) \\
+
+\midrule
+Competition \& Cooperation
+&
+Shortest path routing (Dijkstra with preprocessing and lookup tables)
+&
+Edge travel time scaled every 15 minutes using historical trip travel times (exogenous time-varying congestion)
+&
+No price-sensitive choice; users select offers based on earliest arrival time \\
+
+\midrule
+Lai \& Li24 Spatiotemporal pricing
+&
+Travel time $\tau_{ij}$ defined via shortest path
+&
+$\tau_{ij}$ treated as exogenous and independent of traffic flow (no congestion feedback)
+&
+Elastic demand interpreted as entry/exit choice depending on price and pickup waiting time \\
+
+\midrule
+Zha18 Geometric matching
+&
+Network-free geometric matching; radius-based nearest-vehicle rule
+&
+No congestion; trip duration assumed constant
+&
+Elastic demand decreases with average fare and waiting time \\
+
+\midrule
+Li21 Spatial pricing (congestion charge)
+&
+After matching, vehicles follow shortest paths
+&
+$t_{ij}$ is endogenous and varies with ride-sourcing traffic flow (congestion modeled)
+&
+Logit mode choice (ride-sourcing versus other travel modes) \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+% =========================
+% Required packages
+% =========================
+% \usepackage{booktabs}
+% \usepackage{array}
+% \usepackage{tabularx}
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{4pt}
+% \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Comparison of learning-based methods, algorithms, and reward/objective formulations.}
+\label{tab:learning_algorithm_reward}
+\begin{tabularx}{\textwidth}{
+p{3.2cm}   % Paper
+p{1.6cm}   % Learning-based?
+p{2.8cm}   % Algorithm
+p{3.2cm}   % Decision maker / actions
+Y          % Reward / Objective
+}
+\toprule
+\textbf{Paper} &
+\textbf{Learning-based?} &
+\textbf{Algorithm} &
+\textbf{Decision maker / actions} &
+\textbf{Reward / Objective} \\
+\midrule
+
+Chen24 Competitive pricing
+& Yes
+& MADDPG
+& Dual platforms (HV vs.\ SAV) set spatial prices (zone-based pricing)
+& Platform-level reward composed of profit / revenue minus costs; objective is profit maximization \\
+
+\midrule
+Yao20 Hybrid operations
+& No (simulation and policy evaluation)
+& --
+& --
+& -- \\
+
+\midrule
+Andreasen25 Learning-based control
+& Yes
+& SAC
+& Multiple operators set prices dynamically
+& Reward equals the sum of profits across all operators (including penalty terms) \\
+
+\midrule
+Gammelli22 Graph Meta-RL
+& Yes
+& RL$^{2}$ + A2C
+& Fleet rebalancing / idle vehicle redistribution control
+& Per-step reward equals operator profit \\
+
+\midrule
+Xie23 Two-sided
+& Yes
+& Multi-agent A2C
+& Platform sets pricing / commission and controls AV dispatch; CV drivers respond individually
+& Platform objective is to maximize cumulative profit; per-step reward equals platform profit \\
+
+\midrule
+SAMoD
+& Yes
+& Q-learning
+& Rebalancing policy at the zone level
+& Reward = 100 if the vehicle carries at least one passenger; 0 otherwise \\
+
+\midrule
+ABM (The Hague)
+& No
+& --
+& --
+& Performance evaluated by metrics such as waiting time, service rate, empty vehicle kilometers, and congestion (not an RL reward) \\
+
+\midrule
+Competition \& Cooperation
+& No
+& --
+& Broker rules / iterative game dynamics
+& Rule-based objectives (e.g., earliest arrival time, detour minimization); not an RL reward \\
+
+\midrule
+Lai \& Li24 Spatiotemporal pricing
+& No (optimization / MPC)
+& Receding horizon control (MPC)
+& Joint pricing and fleet rebalancing
+& Objective: maximize platform profit \\
+
+\midrule
+Zha18 Geometric matching
+& No (equilibrium / analytical)
+& --
+& Spatially differentiated pricing equilibrium
+& Equilibrium conditions defined by matching, pricing, and supply--demand response \\
+
+\midrule
+Li21 Spatial pricing
+& No (equilibrium / nonconvex optimization)
+& --
+& Spatial pricing, driver compensation, and repositioning equilibrium
+& Platform profit maximization (including congestion, supply, and repositioning effects) \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+% =========================
+% Required packages
+% =========================
+% \usepackage{booktabs}
+% \usepackage{array}
+% \usepackage{tabularx}
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{4pt}
+% \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Comparison of mixed-autonomy modeling (autonomous vehicles vs.\ human-driven vehicles).}
+\label{tab:mixed_autonomy}
+\begin{tabularx}{\textwidth}{
+p{3.2cm}   % Paper
+p{1.6cm}   % Mixed autonomy?
+p{2.8cm}   % Vehicle types
+Y          % AV vs HV/CV distinction
+}
+\toprule
+\textbf{Paper} &
+\textbf{Mixed autonomy?} &
+\textbf{Vehicle types} &
+\textbf{AV vs.\ HV/CV distinction (routing / travel / waiting / control)} \\
+\midrule
+
+Chen24 Competitive pricing
+& Yes
+& HV platform vs.\ SAV platform
+& HV operates as an asset-light platform relying on driver labor supply, while SAV operates as an asset-heavy platform bearing vehicle ownership and operating costs. The two platforms differ in cost structures and supply mechanisms; passenger choice across HV / SAV / public transport is modeled via a logit formulation. \\
+
+\midrule
+Yao20 Hybrid operations
+& Yes
+& Conventional taxis (human-driven) + autonomous vehicles
+& Human-driven vehicles may cruise or park when vacant, whereas autonomous vehicles can be proactively dispatched and coordinated by the system. The model explicitly highlights behavioral and operational differences between the two vehicle classes. \\
+
+\midrule
+Xie23 Two-sided
+& Yes
+& AV (platform-controlled) + CV (driver-controlled)
+& The platform acts as a supervisor that controls AV relocation and sets commission fees, while CV drivers are modeled as independent agents who make self-interested relocation decisions. Passengers are assumed to have no preference between AV and CV. \\
+
+\midrule
+Other works (SAMoD / ABM / Gammelli22 / Andreasen25 / Lai\&Li24 / Zha18 / Li21 / Competition \& Cooperation)
+& No
+& --
+& These studies do not treat mixed autonomy (AV and human-driven vehicle coexistence) as a core modeling mechanism under their baseline assumptions. \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
